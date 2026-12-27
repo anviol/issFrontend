@@ -5,6 +5,9 @@ import { ImageResponse } from 'next/og';
 /** Tamanho que WhatsApp, LinkedIn e Facebook mostram inteiro. */
 export const TAMANHO_DA_PREVIA = { width: 1200, height: 630 };
 
+// Acima disto o PNG de algumas fotos passa de 300 KB, e o WhatsApp ignora imagem pesada.
+const AREA_DA_FOTO = { width: 460, height: 350 };
+
 const ler = (...caminho: string[]) => readFile(join(process.cwd(), ...caminho));
 
 type Foto = { url: string; width: number; height: number; mime: string };
@@ -52,7 +55,14 @@ export async function desenharPrevia({ titulo, apoio, foto }: Props) {
 				}}
 			>
 				<div style={{ display: 'flex', flexDirection: 'column', width: largura }}>
-					<div style={{ fontSize: corpo, fontWeight: 600, lineHeight: 1.15 }}>
+					<div
+						style={{
+							fontSize: corpo,
+							fontWeight: 600,
+							lineHeight: 1.15,
+							textWrap: 'balance',
+						}}
+					>
 						{titulo}
 					</div>
 					<div style={{ marginTop: 20, fontSize: 34, color: '#52525b' }}>
@@ -63,17 +73,12 @@ export async function desenharPrevia({ titulo, apoio, foto }: Props) {
 					<div
 						style={{
 							display: 'flex',
-							width: 460,
-							height: 400,
+							...AREA_DA_FOTO,
 							alignItems: 'center',
 							justifyContent: 'center',
 						}}
 					>
-						<img
-							src={imagem}
-							alt=""
-							{...caber(foto, { width: 460, height: 400 })}
-						/>
+						<img src={imagem} alt="" {...caber(foto, AREA_DA_FOTO)} />
 					</div>
 				)}
 			</div>

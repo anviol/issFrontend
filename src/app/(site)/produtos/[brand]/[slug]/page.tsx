@@ -140,7 +140,7 @@ async function DadosDoProduto({ brand, slug }: { brand: string; slug: string }) 
 					model: modelo,
 					category: tipo,
 					brand: { '@type': 'Brand', name: marca },
-					description: descricao,
+					description: resumir(descricao, 500),
 					image: foto && `${baseUrl}${foto.url}`,
 					url: SITE_URL + caminho,
 				},
