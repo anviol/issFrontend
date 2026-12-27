@@ -41,12 +41,12 @@ const Header = async () => {
 				<div className="flex flex-1 justify-center p-4">
 					<Link href={'/'}>
 						<Image
-							width={512}
-							height={512}
-							src="/assets/ISS (Branca).svg"
+							width={1000}
+							height={755}
+							src="/assets/logo-iss-branca.svg"
 							alt="Lôgo ISS"
 							priority
-							className="aspect-auto w-16 md:w-28 md:min-w-16"
+							className="aspect-auto w-[4.25rem] md:w-[7.5rem] md:min-w-[4.25rem]"
 						/>
 					</Link>
 				</div>

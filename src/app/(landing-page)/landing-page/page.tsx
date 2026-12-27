@@ -40,7 +40,7 @@ export default async function LandingPage() {
 	return (
 		<div className="flex min-h-screen flex-col items-center bg-slate-50">
 			<div className="flex w-full items-center justify-center bg-issYellow py-4">
-				<img src={'/assets/ISS (Preto).svg'} alt="" className="h-32 w-32" />
+				<img src={'/assets/logo-iss-preta.svg'} alt="" className="h-32 w-32" />
 			</div>
 			<div id="shapedivider" />
 
