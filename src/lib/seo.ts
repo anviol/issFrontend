@@ -34,3 +34,20 @@ export function resumir(texto: string, limite = 160) {
 	const corte = linha.slice(0, limite - 1);
 	return `${corte.slice(0, corte.lastIndexOf(' '))}…`;
 }
+
+/** (31) 3333-4444 vira +553133334444, o formato que os buscadores pedem. */
+export function telefoneInternacional(telefone: string) {
+	const numeros = telefone.replace(/\D/g, '');
+	return numeros.length <= 11 ? `+55${numeros}` : `+${numeros}`;
+}
+
+/** Caminho até a página, que o Google pode mostrar no lugar do endereço. */
+export const trilha = (...passos: [nome: string, caminho: string][]) => ({
+	'@type': 'BreadcrumbList',
+	itemListElement: [['Início', '/'], ...passos].map(([name, caminho], i) => ({
+		'@type': 'ListItem',
+		position: i + 1,
+		name,
+		item: SITE_URL + caminho,
+	})),
+});

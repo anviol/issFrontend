@@ -6,7 +6,8 @@ import Image from 'next/image';
 import { WithPagination } from '@/@types/api';
 import { TImage } from '@/@types/products';
 import { api } from '@/company-api/api';
-import { marcaOficial, resumir } from '@/lib/seo';
+import { marcaOficial, resumir, trilha } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
 import {
 	Card,
 	CardContent,
@@ -70,9 +71,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BrandCatalog({ params }: Props) {
 	const { brand } = await params;
 	const data = await getCategories(brand);
+	const marca = marcaOficial(brand);
 
 	return (
 		<div className="pb-8">
+			{marca && <JsonLd grafo={[trilha([marca, `/produtos/${marca}`])]} />}
 			<div className="mx-auto flex max-w-[min(1100px,95%)] items-end gap-4">
 				{brand === 'Mimaki' ? (
 					<>

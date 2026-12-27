@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { notFound } from 'next/navigation';
 import { PhoneIcon, MapPin, Plus } from 'lucide-react';
 
 import { extraLinks } from '../Header/menu-links';
@@ -10,29 +9,8 @@ import { SociallSignature } from './SociallSignature';
 import { Separator } from '../ui/separator';
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
 import { PreferencesButton } from '../CookieConsent/PreferencesButton';
-import { api } from '@/company-api/api';
-import { WithPagination } from '@/@types/api';
+import { getContacts, getSocials } from '@/company-api/contato';
 import { ensureHttps } from '@/lib/utils';
-
-type TSocialLink = {
-	id: number;
-	attributes: {
-		rede: string;
-		link: string;
-	};
-};
-
-type TContactInfo = {
-	data: {
-		id: number;
-		attributes: {
-			celular: string;
-			whatsapp: string;
-			endereco: string;
-			telefone: string;
-		};
-	};
-};
 
 const Footer = async () => {
 	const socials = await getSocials();
@@ -172,36 +150,6 @@ const getSocialIcon = (icon: string, className?: string) => {
 		return <SocialIcons.X className={className} />;
 	if (icon.toLowerCase() === 'facebook')
 		return <SocialIcons.Facebook className={className} />;
-};
-
-const getSocials = async () => {
-	const { data, error } = await api<WithPagination<TSocialLink>>({
-		url: '/rede-socials',
-		fetchOptions: {
-			cache: 'no-store',
-		},
-	});
-
-	if (error) {
-		if (error.status === 404) return [];
-	}
-
-	return data;
-};
-
-const getContacts = async () => {
-	const { data, error } = await api<TContactInfo>({
-		url: '/rodape',
-		fetchOptions: {
-			next: { revalidate: 3600 * 24 },
-		},
-	});
-
-	if (error) {
-		if (error.status === 404) notFound();
-	}
-
-	return data.attributes;
 };
 
 export { Footer };

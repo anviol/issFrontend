@@ -5,39 +5,18 @@ import { notFound } from 'next/navigation';
 import { Mail } from 'lucide-react';
 
 import { api } from '@/company-api/api';
-import {
-	caminhoDoProduto,
-	marcaOficial,
-	nomeDoModelo,
-	resumir,
-} from '@/lib/seo';
+import { caminhoDoProduto, resumir, SITE_URL, trilha } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TProductAPI, TProductAttributes, TImage } from '@/@types/products';
 import { MainContent } from './content/MainContent';
 import { Downloads } from './content/Downloads';
 import { Supplies } from './content/Supplies';
+import { getResumo } from './resumo';
 import { Separator } from '@/components/ui/separator';
 
 type Props = {
 	params: Promise<{ brand: string; slug: string }>;
-};
-
-type TProdutoResumido = {
-	data: {
-		attributes: {
-			nome: string;
-			serie: string;
-			breveDecricao: string;
-			catalogo_produtos_por_marca: {
-				data: {
-					attributes: {
-						nome: string;
-						fornecedor: { data: { attributes: { nome: string } } | null };
-					};
-				} | null;
-			};
-		};
-	}[];
 };
 
 const tabs = [
@@ -50,19 +29,13 @@ const baseUrl = process.env.NEXT_PUBLIC_API_URL;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const { brand, slug } = await params;
-	const produto = await getResumo(slug);
+	const produto = await getResumo(brand, slug);
 	// Produto inexistente ou erro no CMS: quem responde é a própria página.
 	if (!produto) return {};
 
-	const categoria = produto.catalogo_produtos_por_marca.data?.attributes;
-	// A página abre com qualquer marca no endereço. O canônico usa a marca do cadastro.
-	const marca =
-		marcaOficial(categoria?.fornecedor.data?.attributes.nome) ??
-		marcaOficial(brand);
+	const { marca, modelo, tipo } = produto;
 	if (!marca) return { title: produto.nome, robots: { index: false } };
 
-	const modelo = nomeDoModelo(produto.serie, produto.nome);
-	const tipo = categoria?.nome ?? 'Produto';
 	const revenda =
 		marca === 'Mimaki'
 			? 'na ISS Comércio, dealer oficial no Brasil'
@@ -71,14 +44,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	return {
 		title: `${modelo} ${marca}: ${tipo}`,
 		description: resumir(
-			`${tipo} ${marca} ${modelo} ${revenda}. ${produto.breveDecricao}`,
+			`${tipo} ${marca} ${modelo} ${revenda}. ${produto.descricao}`,
 		),
 		alternates: { canonical: caminhoDoProduto(marca, produto.nome) },
 	};
 }
 
 export default async function ProductDetail({ params }: Props) {
-	const { slug } = await params;
+	const { brand, slug } = await params;
 	const { usages, ...product } = await getData(slug);
 	const {
 		principal: { data: principal },
@@ -86,6 +59,7 @@ export default async function ProductDetail({ params }: Props) {
 
 	return (
 		<div className="mx-auto mt-8 max-w-page">
+			<DadosDoProduto brand={brand} slug={slug} />
 			<h1 className="flex items-center gap-2 text-2xl font-medium text-muted-foreground sm:text-3xl">
 				{product.serie}{' '}
 				<Separator orientation="vertical" className="h-8 w-0.5" />
@@ -147,6 +121,35 @@ export default async function ProductDetail({ params }: Props) {
 	);
 }
 
+async function DadosDoProduto({ brand, slug }: { brand: string; slug: string }) {
+	const produto = await getResumo(brand, slug);
+	if (!produto?.marca) return null;
+
+	const { nome, marca, modelo, tipo, descricao, foto } = produto;
+	const caminho = caminhoDoProduto(marca, nome);
+
+	return (
+		<JsonLd
+			grafo={[
+				// Sem `offers`: a venda é por orçamento, e o Google recusa oferta sem preço. Por isso
+				// o Search Console avisa que o produto não ganha destaque na busca.
+				{
+					'@type': 'Product',
+					'@id': `${SITE_URL}${caminho}#produto`,
+					name: `${marca} ${modelo}`,
+					model: modelo,
+					category: tipo,
+					brand: { '@type': 'Brand', name: marca },
+					description: descricao,
+					image: foto && `${baseUrl}${foto.url}`,
+					url: SITE_URL + caminho,
+				},
+				trilha([marca, `/produtos/${marca}`], [modelo, caminho]),
+			]}
+		/>
+	);
+}
+
 function disableTab(label: string, product: TProductAttributes) {
 	if (label === 'Downloads') {
 		if (!product.catalogo.data && !product.drive.data) return true;
@@ -156,24 +159,6 @@ function disableTab(label: string, product: TProductAttributes) {
 
 	return false;
 }
-
-/** O necessário para título e descrição, com a marca, que a consulta da página não traz. */
-const getResumo = async (slug: string) => {
-	const resposta = await api<TProdutoResumido>({
-		url: '/produtos',
-		strapiQueryParams: [
-			'fields[0]=nome',
-			'fields[1]=serie',
-			'fields[2]=breveDecricao',
-			'populate[catalogo_produtos_por_marca][fields][0]=nome',
-			'populate[catalogo_produtos_por_marca][populate][fornecedor][fields][0]=nome',
-			`filters[nome][$eq]=${encodeURIComponent(decodeURIComponent(slug))}`,
-		],
-		fetchOptions: { cache: 'no-store' },
-	}).catch(() => null);
-
-	return resposta?.data?.[0]?.attributes;
-};
 
 const getData = async (slug: string) => {
 	// O Next entrega o slug como veio na URL, com o espaço em %20.

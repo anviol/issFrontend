@@ -4,6 +4,7 @@ import { Advantages } from './_components/Advantages';
 import { CalendarEvents } from './_components/CalendarEvents';
 import { HomeCarousel } from './_components/HomeCarousel';
 import { Categories } from './_components/Categories';
+import { DadosDaEmpresa } from './_components/DadosDaEmpresa';
 import { Section } from './_components/Section';
 import { InstagramFeed } from '@/components/InstagramFeed';
 
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 export default function Home() {
 	return (
 		<main className="flex flex-col bg-white">
+			<DadosDaEmpresa />
 			{/* O topo da home é um carrossel de imagens, sem título visível. */}
 			<h1 className="sr-only">
 				ISS Comércio: plotters e impressoras Mimaki no Brasil

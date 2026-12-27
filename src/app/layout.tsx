@@ -20,6 +20,9 @@ export const metadata: Metadata = {
 	title: { default: 'ISS Comércio', template: '%s | ISS Comércio' },
 	description:
 		'Dealer oficial Mimaki no Brasil. Plotters digitais de grande formato, consultoria e suporte técnico.',
+	// Título, descrição e imagem da prévia vêm de cada página, sozinhos. Uma página que definir
+	// openGraph substitui este bloco inteiro e perde a imagem padrão.
+	openGraph: { type: 'website', siteName: 'ISS Comércio', locale: 'pt_BR' },
 };
 
 const poppins = Poppins({
