@@ -20,7 +20,8 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Section } from '../(home)/_components/Section';
 import { Label } from '@/components/ui/label';
-import { SendEmailResponse, TFormOptions } from '@/@types/form';
+import { useEnvioDeFormulario } from '@/components/EnvioDeFormulario';
+import { TFormOptions } from '@/@types/form';
 
 type BuiltSchema = {
 	email: string;
@@ -50,6 +51,8 @@ export const ClientForm = ({ fields: allFields, product }: Props) => {
 		]),
 	});
 
+	const { areaDoDesafio, enviar } = useEnvioDeFormulario();
+
 	async function onSubmit(values: Valores) {
 		try {
 			await toast.promise(sendMail(values as BuiltSchema), {
@@ -78,20 +81,9 @@ export const ClientForm = ({ fields: allFields, product }: Props) => {
 
 			body.append('Produto', product || '');
 
-			const resp = await fetch(`/api/send-email`, {
-				method: 'POST',
-				body: body,
-			});
-
-			const respJson: SendEmailResponse & { error: string } = await resp.json();
-
-			const { info, error } = respJson;
-
-			if (error || !info.response.startsWith('250')) {
-				throw new Error('Erro ao enviar email');
-			}
+			await enviar(body);
 		},
-		[product],
+		[product, enviar],
 	);
 
 	return (
@@ -187,10 +179,13 @@ export const ClientForm = ({ fields: allFields, product }: Props) => {
 						)}
 					/>
 
+					<div ref={areaDoDesafio} className="empty:hidden" />
+
 					<Button
 						size="lg"
 						className="w-full bg-issYellow px-10 text-lg text-black hover:bg-issYellow hover:brightness-90 md:w-auto"
 						type="submit"
+						disabled={form.formState.isSubmitting}
 					>
 						Enviar
 					</Button>
