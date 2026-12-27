@@ -9,8 +9,12 @@ import { SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
-	// Prova ao Google Search Console que o site é da ISS. Precisa ficar no ar.
-	verification: { google: 'nZYkTMRpLqnfyULcHXg-jN10N2uKwK4Ker7WA-LjI88' },
+	// Prova ao Google Search Console e ao Bing Webmaster Tools que o site é da ISS. Precisa
+	// ficar no ar.
+	verification: {
+		google: 'nZYkTMRpLqnfyULcHXg-jN10N2uKwK4Ker7WA-LjI88',
+		other: { 'msvalidate.01': '1295BD17163C5DC6D4A904EE86E49A3A' },
+	},
 	// Cada página define o próprio título, a descrição e o endereço canônico. O canônico não
 	// pode ficar aqui, porque as páginas sem um próprio herdariam o da home.
 	title: { default: 'ISS Comércio', template: '%s | ISS Comércio' },
