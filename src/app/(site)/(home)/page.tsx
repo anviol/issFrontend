@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { AboutUs } from './_components/AboutUs';
 import { Advantages } from './_components/Advantages';
 import { CalendarEvents } from './_components/CalendarEvents';
@@ -5,6 +6,13 @@ import { HomeCarousel } from './_components/HomeCarousel';
 import { Categories } from './_components/Categories';
 import { Section } from './_components/Section';
 import { InstagramFeed } from '@/components/InstagramFeed';
+
+export const metadata: Metadata = {
+	title: { absolute: 'ISS Comércio | Plotters e impressoras Mimaki no Brasil' },
+	description:
+		'Dealer oficial Mimaki no Brasil. Plotters de grande formato, impressoras UV, solvente e sublimáticas, plotters de recorte, consultoria e suporte técnico.',
+	alternates: { canonical: '/' },
+};
 
 export default function Home() {
 	return (

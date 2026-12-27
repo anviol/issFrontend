@@ -1,8 +1,10 @@
+import type { Metadata } from 'next';
 import { TFormOptions } from '@/@types/form';
 import { api } from '@/company-api/api';
 import { notFound } from 'next/navigation';
 import { ClientForm } from './Form';
 import { Footer } from '@/components/Footer';
+import { resumir } from '@/lib/seo';
 import './shape-divider.css';
 
 type TPageContent = {
@@ -18,6 +20,18 @@ type TPageContent = {
 		};
 	};
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+	// Com erro no CMS, quem mostra a página de erro ou o 404 é a própria página.
+	const conteudo = await getPageContent().catch(() => null);
+	if (!conteudo) return {};
+
+	return {
+		title: conteudo.attributes.titulo,
+		description: resumir(conteudo.attributes.texto),
+		alternates: { canonical: '/landing-page' },
+	};
+}
 
 export default async function LandingPage() {
 	const formData = await getFormData();

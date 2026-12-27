@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -5,6 +6,7 @@ import Image from 'next/image';
 import { WithPagination } from '@/@types/api';
 import { TImage } from '@/@types/products';
 import { api } from '@/company-api/api';
+import { marcaOficial, resumir } from '@/lib/seo';
 import {
 	Card,
 	CardContent,
@@ -36,6 +38,34 @@ type TCategories = {
 		};
 	};
 };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+	const { brand } = await params;
+	// Com erro no CMS, quem mostra a página de erro é a própria página.
+	const data = await getCategories(brand).catch(() => null);
+	if (!data) return {};
+
+	const marca = marcaOficial(brand);
+	const categorias = data
+		.filter(({ attributes }) => attributes.produtos.data.length > 0)
+		.map(({ attributes }) => attributes.nome);
+
+	// Página só com o aviso de vazio. Fora do Google até a marca ter produto publicado.
+	if (!marca || categorias.length === 0) {
+		return { title: 'Produtos', robots: { index: false } };
+	}
+
+	return {
+		title:
+			marca === 'Mimaki'
+				? 'Impressoras e plotters Mimaki'
+				: `Produtos ${marca}`,
+		description: resumir(
+			`Catálogo ${marca} da ISS Comércio: ${new Intl.ListFormat('pt-BR').format(categorias)}. Veja os modelos e solicite um orçamento.`,
+		),
+		alternates: { canonical: `/produtos/${marca}` },
+	};
+}
 
 export default async function BrandCatalog({ params }: Props) {
 	const { brand } = await params;

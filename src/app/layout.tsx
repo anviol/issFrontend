@@ -5,10 +5,15 @@ import { ToastContainer } from 'react-toastify';
 import './globals.css';
 import { CookieConsentComponent } from '@/components/CookieConsent';
 import { Analytics } from '@/components/CookieConsent/Analytics';
+import { SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
-	title: 'ISS Comércio',
-	description: 'A ISS trabalha com soluções para impressão digital',
+	metadataBase: new URL(SITE_URL),
+	// Cada página define o próprio título, a descrição e o endereço canônico. O canônico não
+	// pode ficar aqui, porque as páginas sem um próprio herdariam o da home.
+	title: { default: 'ISS Comércio', template: '%s | ISS Comércio' },
+	description:
+		'Dealer oficial Mimaki no Brasil. Plotters digitais de grande formato, consultoria e suporte técnico.',
 };
 
 const poppins = Poppins({

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { api } from '@/company-api/api';
 import { TimeLine } from './TimeLine';
 import { notFound } from 'next/navigation';
@@ -10,6 +11,13 @@ export type TTimeLine = {
 			acontecimento: string;
 		};
 	}[];
+};
+
+export const metadata: Metadata = {
+	title: 'Sobre nós',
+	description:
+		'Conheça a história da ISS Comércio, dealer oficial Mimaki no Brasil, com consultoria e suporte técnico para o mercado de impressão digital.',
+	alternates: { canonical: '/sobre' },
 };
 
 export default async function AboutUs() {

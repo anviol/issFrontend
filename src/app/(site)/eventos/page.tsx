@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { api } from '@/company-api/api';
 import { Section } from '../(home)/_components/Section';
 import { EventGallery } from './EventGallery';
@@ -15,6 +16,13 @@ type TEventImages = {
 			};
 		};
 	}[];
+};
+
+export const metadata: Metadata = {
+	title: 'Eventos e mídias',
+	description:
+		'Fotos das feiras e dos eventos de impressão digital e comunicação visual com a participação da ISS Comércio.',
+	alternates: { canonical: '/eventos' },
 };
 
 export default async function Events() {

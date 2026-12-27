@@ -8,6 +8,10 @@ const nextConfig = {
 	// num celular da rede ou o dev.iss.test do e2e, liste em NEXT_DEV_ORIGINS, separados por
 	// vírgula. Não afeta o site em produção.
 	allowedDevOrigins: process.env.NEXT_DEV_ORIGINS?.split(',').filter(Boolean),
+	// O Next manda título e descrição depois do <head>, já no meio da página, exceto para os
+	// robôs de uma lista dele, onde faltam os do ChatGPT, do Claude e do Perplexity. Assim
+	// todos recebem no <head>.
+	htmlLimitedBots: /.*/,
 	images: {
 		remotePatterns: [
 			{

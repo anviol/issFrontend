@@ -1,9 +1,16 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Mail } from 'lucide-react';
 
 import { api } from '@/company-api/api';
+import {
+	caminhoDoProduto,
+	marcaOficial,
+	nomeDoModelo,
+	resumir,
+} from '@/lib/seo';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TProductAPI, TProductAttributes, TImage } from '@/@types/products';
 import { MainContent } from './content/MainContent';
@@ -12,7 +19,25 @@ import { Supplies } from './content/Supplies';
 import { Separator } from '@/components/ui/separator';
 
 type Props = {
-	params: Promise<{ slug: string }>;
+	params: Promise<{ brand: string; slug: string }>;
+};
+
+type TProdutoResumido = {
+	data: {
+		attributes: {
+			nome: string;
+			serie: string;
+			breveDecricao: string;
+			catalogo_produtos_por_marca: {
+				data: {
+					attributes: {
+						nome: string;
+						fornecedor: { data: { attributes: { nome: string } } | null };
+					};
+				} | null;
+			};
+		};
+	}[];
 };
 
 const tabs = [
@@ -22,6 +47,35 @@ const tabs = [
 ];
 
 const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+	const { brand, slug } = await params;
+	const produto = await getResumo(slug);
+	// Produto inexistente ou erro no CMS: quem responde é a própria página.
+	if (!produto) return {};
+
+	const categoria = produto.catalogo_produtos_por_marca.data?.attributes;
+	// A página abre com qualquer marca no endereço. O canônico usa a marca do cadastro.
+	const marca =
+		marcaOficial(categoria?.fornecedor.data?.attributes.nome) ??
+		marcaOficial(brand);
+	if (!marca) return { title: produto.nome, robots: { index: false } };
+
+	const modelo = nomeDoModelo(produto.serie, produto.nome);
+	const tipo = categoria?.nome ?? 'Produto';
+	const revenda =
+		marca === 'Mimaki'
+			? 'na ISS Comércio, dealer oficial no Brasil'
+			: 'na ISS Comércio';
+
+	return {
+		title: `${modelo} ${marca}: ${tipo}`,
+		description: resumir(
+			`${tipo} ${marca} ${modelo} ${revenda}. ${produto.breveDecricao}`,
+		),
+		alternates: { canonical: caminhoDoProduto(marca, produto.nome) },
+	};
+}
 
 export default async function ProductDetail({ params }: Props) {
 	const { slug } = await params;
@@ -102,6 +156,24 @@ function disableTab(label: string, product: TProductAttributes) {
 
 	return false;
 }
+
+/** O necessário para título e descrição, com a marca, que a consulta da página não traz. */
+const getResumo = async (slug: string) => {
+	const resposta = await api<TProdutoResumido>({
+		url: '/produtos',
+		strapiQueryParams: [
+			'fields[0]=nome',
+			'fields[1]=serie',
+			'fields[2]=breveDecricao',
+			'populate[catalogo_produtos_por_marca][fields][0]=nome',
+			'populate[catalogo_produtos_por_marca][populate][fornecedor][fields][0]=nome',
+			`filters[nome][$eq]=${encodeURIComponent(decodeURIComponent(slug))}`,
+		],
+		fetchOptions: { cache: 'no-store' },
+	}).catch(() => null);
+
+	return resposta?.data?.[0]?.attributes;
+};
 
 const getData = async (slug: string) => {
 	// O Next entrega o slug como veio na URL, com o espaço em %20.

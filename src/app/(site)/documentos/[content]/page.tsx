@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { api } from '@/company-api/api';
 import { RawToMarkdown } from '@/components/ReactMarkdown';
@@ -14,12 +15,32 @@ type Props = {
 	params: Promise<{ content: string }>;
 };
 
-const documentos = ['termo-de-uso', 'politica-privacidade'];
+const documentos: Record<string, Metadata> = {
+	'termo-de-uso': {
+		title: 'Termos de Uso',
+		description: 'Termos de uso do site da ISS Comércio.',
+	},
+	'politica-privacidade': {
+		title: 'Política de Privacidade',
+		description:
+			'Como a ISS Comércio trata os dados pessoais de quem usa o site.',
+	},
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+	const { content: slug } = await params;
+	if (!Object.hasOwn(documentos, slug)) return {};
+
+	return {
+		...documentos[slug],
+		alternates: { canonical: `/documentos/${slug}` },
+	};
+}
 
 export default async function DocumentsView({ params }: Props) {
 	const { content: slug } = await params;
 
-	if (!documentos.includes(slug)) return notFound();
+	if (!Object.hasOwn(documentos, slug)) return notFound();
 
 	const data = await getData(slug);
 
