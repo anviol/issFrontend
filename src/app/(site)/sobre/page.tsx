@@ -34,7 +34,7 @@ export default async function AboutUs() {
 			/>
 
 			<div className="mx-auto mb-16 max-w-page">
-				<h2 className="text-4xl font-medium">Nossa história</h2>
+				<h1 className="text-4xl font-medium">Nossa história</h1>
 			</div>
 
 			<TimeLine data={data} />

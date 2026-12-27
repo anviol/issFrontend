@@ -29,7 +29,7 @@ export default async function Events() {
 	const data = await getData();
 
 	return (
-		<Section title="Mídias" className="min-h-[800px]">
+		<Section heading="h1" title="Mídias" className="min-h-[800px]">
 			<EventGallery images={data} />
 		</Section>
 	);

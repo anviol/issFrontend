@@ -17,6 +17,10 @@ export const metadata: Metadata = {
 export default function Home() {
 	return (
 		<main className="flex flex-col bg-white">
+			{/* O topo da home é um carrossel de imagens, sem título visível. */}
+			<h1 className="sr-only">
+				ISS Comércio: plotters e impressoras Mimaki no Brasil
+			</h1>
 			<div className="bg-pageBgGray">
 				<HomeCarousel />
 			</div>

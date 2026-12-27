@@ -46,9 +46,9 @@ export default async function LandingPage() {
 
 			<div className="mb-32 mt-8 flex h-min max-w-page flex-col gap-4 gap-y-16 md:flex-row">
 				<div className="flex-1 p-2 leading-8 md:max-w-[50%] md:p-8">
-					<h2 className="mb-8 text-justify text-2xl font-semibold">
+					<h1 className="mb-8 text-justify text-2xl font-semibold">
 						{pageContent.titulo}
-					</h2>
+					</h1>
 
 					<p className="text-justify">{pageContent.texto}</p>
 

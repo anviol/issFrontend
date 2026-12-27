@@ -75,11 +75,14 @@ export default async function BrandCatalog({ params }: Props) {
 		<div className="pb-8">
 			<div className="mx-auto flex max-w-[min(1100px,95%)] items-end gap-4">
 				{brand === 'Mimaki' ? (
-					<img
-						src={'/assets/logo_mimaki.svg'}
-						alt={`Lôgo Mimaki`}
-						className="my-16 h-11"
-					/>
+					<>
+						<h1 className="sr-only">Impressoras e plotters Mimaki</h1>
+						<img
+							src={'/assets/logo_mimaki.svg'}
+							alt={`Lôgo Mimaki`}
+							className="my-16 h-11"
+						/>
+					</>
 				) : (
 					<div className="flex items-center">
 						<img
@@ -87,7 +90,7 @@ export default async function BrandCatalog({ params }: Props) {
 							alt={`Lôgo 4P`}
 							className="my-8 h-28 w-28 bg-center object-cover"
 						/>
-						<h2 className="text-2xl font-medium sm:text-3xl">4P</h2>
+						<h1 className="text-2xl font-medium sm:text-3xl">4P</h1>
 					</div>
 				)}
 			</div>
@@ -99,9 +102,9 @@ export default async function BrandCatalog({ params }: Props) {
 						className="mx-auto h-44 w-44 object-contain opacity-50"
 						alt="produto não encontrado"
 					/>
-					<h3 className="text-center text-xl">
+					<h2 className="text-center text-xl">
 						Nenhum produto encontrado da marca selecionada.
-					</h3>
+					</h2>
 				</div>
 			)}
 
@@ -118,9 +121,9 @@ export default async function BrandCatalog({ params }: Props) {
 						key={String(category.id)}
 						className="mx-auto mb-16 max-w-[min(1100px,95%)]"
 					>
-						<h3 className="mb-4 rounded border-t-4 border-issYellow py-3 text-xl font-medium">
+						<h2 className="mb-4 rounded border-t-4 border-issYellow py-3 text-xl font-medium">
 							{categoryName}
-						</h3>
+						</h2>
 						<ul className="grid gap-8 md:grid-cols-2">
 							{produtos.map(({ id, attributes: att }) => {
 								return (

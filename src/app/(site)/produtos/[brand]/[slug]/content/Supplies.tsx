@@ -14,14 +14,14 @@ export const Supplies = ({ data }: Props) => {
 					components={{
 						h1: ({ node: _node, children, className: _className, ...props }) => {
 							return (
-								<h1
+								<h2
 									className={
-										'!rounded !bg-muted !p-1 !px-4 !text-base !font-semibold'
+										'!my-[0.67em] !rounded !bg-muted !p-1 !px-4 !text-base !font-semibold'
 									}
 									{...props}
 								>
 									{children}
-								</h1>
+								</h2>
 							);
 						},
 					}}

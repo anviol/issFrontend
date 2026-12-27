@@ -16,25 +16,27 @@ export const MainContent = async ({ data, usages, productName }: Props) => {
 			<RawToMarkdown
 				text={data}
 				className={'text-justify leading-9'}
+				// O h1 da página é o nome do produto. O do texto do CMS desce um nível, com a
+				// margem que o navegador dá ao h1.
 				components={{
 					h1: ({ node: _node, children, className: _className, ...props }) => {
 						return (
-							<h1
+							<h2
 								className={
-									'!rounded !bg-muted !p-1 !px-4 !text-base !font-semibold'
+									'!my-[0.67em] !rounded !bg-muted !p-1 !px-4 !text-base !font-semibold'
 								}
 								{...props}
 							>
 								{children}
-							</h1>
+							</h2>
 						);
 					},
 				}}
 			/>
 			<div className="mt-4">
-				<h3 className="py-4 text-lg font-semibold">
+				<h2 className="py-4 text-lg font-semibold">
 					Aplicações da {productName}
-				</h3>
+				</h2>
 				<div className="grid max-w-full grid-cols-2 gap-4 md:grid-cols-4">
 					{usages.map(({ attributes: att }, id) => (
 						<div key={id} className="w-auto overflow-hidden rounded-lg">

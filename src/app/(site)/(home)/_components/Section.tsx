@@ -2,6 +2,8 @@ import { twMerge } from 'tailwind-merge';
 
 type Props = {
 	title: string;
+	// Use h1 só quando a seção for o título principal da página.
+	heading?: 'h1' | 'h2';
 	id?: string;
 	children?: React.ReactNode;
 	className?: string;
@@ -10,6 +12,7 @@ type Props = {
 
 const Section = ({
 	title,
+	heading: Heading = 'h2',
 	children,
 	className,
 	jumpToClassName,
@@ -18,9 +21,9 @@ const Section = ({
 	return (
 		<div className={twMerge('mx-auto w-full max-w-page py-16', className)}>
 			<span id={id} className={jumpToClassName} />
-			<h2 id={id} className="mb-16 text-xl font-semibold sm:text-3xl">
+			<Heading id={id} className="mb-16 text-xl font-semibold sm:text-3xl">
 				{title}
-			</h2>
+			</Heading>
 			{children}
 		</div>
 	);

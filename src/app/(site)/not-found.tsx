@@ -3,7 +3,7 @@ import Link from 'next/link';
 export default function NotFound() {
 	return (
 		<div className="flex h-96 flex-col items-center justify-center gap-2 pb-8">
-			<h2 className="text-3xl font-bold">Página não encontrada!</h2>
+			<h1 className="text-3xl font-bold">Página não encontrada!</h1>
 			<p>Verifique se o endereço da página está correto</p>
 			<Link
 				href="/"

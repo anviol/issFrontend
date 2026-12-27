@@ -86,11 +86,11 @@ export default async function ProductDetail({ params }: Props) {
 
 	return (
 		<div className="mx-auto mt-8 max-w-page">
-			<h2 className="flex items-center gap-2 text-2xl font-medium text-muted-foreground sm:text-3xl">
+			<h1 className="flex items-center gap-2 text-2xl font-medium text-muted-foreground sm:text-3xl">
 				{product.serie}{' '}
 				<Separator orientation="vertical" className="h-8 w-0.5" />
 				<span className="text-black">{product.nome}</span>
-			</h2>
+			</h1>
 			<hr className="mt-4 border" />
 
 			<div className="flex items-center justify-center p-8">

@@ -95,7 +95,11 @@ export const ClientForm = ({ fields: allFields, product }: Props) => {
 	);
 
 	return (
-		<Section title="Entre em contato conosco" className="pb-40">
+		<Section
+			heading="h1"
+			title="Entre em contato conosco"
+			className="pb-40"
+		>
 			{product && (
 				<div className="mb-8">
 					<Label htmlFor="product">{'Produto'}</Label>
