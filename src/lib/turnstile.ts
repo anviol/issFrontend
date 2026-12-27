@@ -9,7 +9,7 @@ const VERIFICACAO =
 	process.env.TURNSTILE_VERIFY_URL ||
 	'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
-const envios = new Map<string, number>();
+const envios = new Map<string, NodeJS.Timeout>();
 
 /** A chave pública do desafio, ou null quando ele está desligado. */
 export function chaveDoDesafio() {
@@ -23,16 +23,18 @@ export function ipDoVisitante(request: Request) {
 	return ips.at(-1)?.trim() || 'desconhecido';
 }
 
-export function jaEnviou(ip: string) {
-	const limite = Date.now() - JANELA;
-	envios.forEach((data, chave) => {
-		if (data < limite) envios.delete(chave);
-	});
-	return envios.has(ip);
+export const jaEnviou = (ip: string) => envios.has(ip);
+
+/** Anota o IP e o descarta em 24 horas, o prazo prometido na Política de Privacidade. */
+export function registrarEnvio(ip: string) {
+	clearTimeout(envios.get(ip));
+	envios.set(ip, setTimeout(() => envios.delete(ip), JANELA).unref());
 }
 
-export const registrarEnvio = (ip: string) => envios.set(ip, Date.now());
-export const esquecerEnvio = (ip: string) => envios.delete(ip);
+export function esquecerEnvio(ip: string) {
+	clearTimeout(envios.get(ip));
+	envios.delete(ip);
+}
 
 /** Confirma com a Cloudflare que o token é verdadeiro. Cada token vale uma vez só. */
 export async function desafioResolvido(token: string) {
