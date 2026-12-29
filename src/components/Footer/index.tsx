@@ -12,6 +12,11 @@ import { PreferencesButton } from '../CookieConsent/PreferencesButton';
 import { getContacts, getSocials } from '@/company-api/contato';
 import { ensureHttps } from '@/lib/utils';
 
+// O wa.me só aceita o número completo, com o 55 do Brasil e sem pontuação.
+const WHATSAPP_ORCAMENTO = `https://wa.me/5531999013782?text=${encodeURIComponent(
+	'Olá! Vim pelo site e quero um orçamento. Pode me passar mais informações?',
+)}`;
+
 const Footer = async () => {
 	const socials = await getSocials();
 	const contacts = await getContacts();
@@ -114,13 +119,22 @@ const Footer = async () => {
 			</div>
 			<Popover>
 				<PopoverTrigger
-					aria-label="Redes sociais"
+					aria-label="WhatsApp e redes sociais"
 					className="fixed bottom-10 right-[2vw] z-10 aspect-square rounded-full border-2 border-issYellow bg-white p-2 shadow-xl"
 				>
 					<Plus className="w-11 min-w-11" />
 				</PopoverTrigger>
 				<PopoverContent className="w-min" sideOffset={20}>
 					<ul className="flex w-full flex-col justify-between gap-8">
+						<li>
+							<Link
+								href={WHATSAPP_ORCAMENTO}
+								title="Pedir orçamento pelo WhatsApp"
+								target="_blank"
+							>
+								<SocialIcons.WhatsApp className="h-7 w-7 fill-slate-500" />
+							</Link>
+						</li>
 						{socials.map(({ id, attributes: social }) => (
 							<li key={String(id)}>
 								<Link
