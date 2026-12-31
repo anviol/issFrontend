@@ -4,14 +4,14 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 
-import { capaDoVideo, Video } from '@/company-api/videos';
+import { Video } from '@/company-api/videos';
 import { JsonLd } from '@/components/JsonLd';
 import { RawToMarkdown } from '@/components/ReactMarkdown';
 import { Videos } from '@/components/Videos';
 import { Player } from '@/components/Videos/Player';
 import { SeloDePlay } from '@/components/Videos/VideoCard';
 import { resumir, SITE_URL, trilha } from '@/lib/seo';
-import { getVideo } from './busca';
+import { getCapa, getVideo } from './busca';
 
 type Props = {
 	params: Promise<{ slug: string }>;
@@ -38,11 +38,12 @@ export default async function VideoPage({ params }: Props) {
 	if (error) throw new Error(error.message);
 	if (!video) notFound();
 
+	const capa = await getCapa(video);
 	const outros = videos.filter(({ id }) => id !== video.id).slice(0, 3);
 
 	return (
 		<main className="bg-pageBgGray">
-			<DadosDoVideo video={video} />
+			<DadosDoVideo video={video} capa={capa.url} />
 			<div className="mx-auto max-w-page py-10">
 				<Link
 					href="/videos"
@@ -57,10 +58,11 @@ export default async function VideoPage({ params }: Props) {
 
 				<Player titulo={video.titulo} youtubeId={video.youtubeId}>
 					<Image
-						src={capaDoVideo(video)}
+						src={capa.url}
 						alt=""
-						width={480}
-						height={360}
+						width={capa.width}
+						height={capa.height}
+						sizes="(max-width: 1050px) 95vw, 1000px"
 						priority
 						className="h-full w-full object-cover"
 					/>
@@ -107,7 +109,7 @@ export default async function VideoPage({ params }: Props) {
 	);
 }
 
-function DadosDoVideo({ video }: { video: Video }) {
+function DadosDoVideo({ video, capa }: { video: Video; capa: string }) {
 	const url = SITE_URL + video.caminho;
 
 	return (
@@ -118,7 +120,7 @@ function DadosDoVideo({ video }: { video: Video }) {
 					'@id': `${url}#video`,
 					name: video.titulo,
 					description: resumir(descrever(video), 500),
-					thumbnailUrl: capaDoVideo(video),
+					thumbnailUrl: capa,
 					// Sem a data o Google não destaca o vídeo na busca. O CMS só guarda o dia, e o
 					// Google pede o fuso.
 					uploadDate:

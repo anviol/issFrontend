@@ -30,7 +30,8 @@ export function VideoCard({ video, heading: Heading }: Props) {
 					alt=""
 					width={480}
 					height={360}
-					className="h-full w-full object-cover"
+					// Fora do fluxo: a capa vem em 4:3 e esticaria a moldura de 16:9.
+					className="absolute inset-0 h-full w-full object-cover"
 				/>
 				<SeloDePlay />
 			</span>
