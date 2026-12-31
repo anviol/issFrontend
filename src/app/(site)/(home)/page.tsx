@@ -6,6 +6,7 @@ import { HomeCarousel } from './_components/HomeCarousel';
 import { Categories } from './_components/Categories';
 import { DadosDaEmpresa } from './_components/DadosDaEmpresa';
 import { Section } from './_components/Section';
+import { VideosEmDestaque } from './_components/VideosEmDestaque';
 import { InstagramFeed } from '@/components/InstagramFeed';
 
 export const metadata: Metadata = {
@@ -48,6 +49,10 @@ export default function Home() {
 
 			<div className="bg-pageBgGray">
 				<CalendarEvents />
+			</div>
+
+			<div className="bg-white">
+				<VideosEmDestaque />
 			</div>
 
 			<div className="bg-pageBgGray">

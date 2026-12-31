@@ -3,7 +3,7 @@ import type { CookieConsentConfig } from 'vanilla-cookieconsent';
 const getConfig = () => {
 	const config: CookieConsentConfig = {
 		// Aumente ao criar uma categoria: quem já respondeu precisa ser perguntado de novo.
-		revision: 1,
+		revision: 2,
 		cookie: {
 			name: 'cc_cookie',
 			domain: location.hostname,
@@ -42,6 +42,7 @@ const getConfig = () => {
 				},
 			},
 			instagram: {},
+			youtube: {},
 		},
 		language: {
 			default: 'ptBR',
@@ -50,7 +51,7 @@ const getConfig = () => {
 					consentModal: {
 						title: 'Nós utilizamos cookies',
 						description:
-							'Os cookies necessários mantêm o site funcionando. Com a sua autorização, também medimos a audiência com o Google Analytics e exibimos publicações do Instagram. O que você recusar fica desligado até o fim desta sessão.',
+							'Os cookies necessários mantêm o site funcionando. Com a sua autorização, também medimos a audiência com o Google Analytics e exibimos publicações do Instagram e vídeos do YouTube. O que você recusar fica desligado até o fim desta sessão.',
 						acceptAllBtn: 'Aceitar tudo',
 						acceptNecessaryBtn: 'Recusar',
 						showPreferencesBtn: 'Escolher',
@@ -89,6 +90,12 @@ const getConfig = () => {
 								description:
 									'A página inicial exibe publicações carregadas dos servidores da Meta, que pode definir cookies próprios.',
 								linkedCategory: 'instagram',
+							},
+							{
+								title: 'Vídeos do YouTube',
+								description:
+									'Os vídeos tocam aqui no site, carregados dos servidores do Google, que pode guardar dados no seu navegador. Sem a autorização, eles abrem no YouTube.',
+								linkedCategory: 'youtube',
 							},
 							{
 								title: 'Mais informações',

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import * as CookieConsent from 'vanilla-cookieconsent';
 
-type CookieCategory = 'analytics' | 'instagram';
+type CookieCategory = 'analytics' | 'instagram' | 'youtube';
 
 /** Sem resposta do visitante, e no servidor, a categoria conta como recusada. */
 export function useCookieCategory(category: CookieCategory) {

@@ -19,6 +19,8 @@ const nextConfig = {
 				hostname,
 				port,
 			},
+			// Capas dos vídeos do YouTube.
+			{ protocol: 'https', hostname: 'i.ytimg.com', pathname: '/vi/**' },
 		],
 		// Desde o Next 16 o otimizador recusa endereços de rede interna. O Strapi fica em um
 		// deles no desenvolvimento (localhost) e no e2e (iss.test). O risco que a trava evita

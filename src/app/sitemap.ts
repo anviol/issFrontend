@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { WithPagination } from '@/@types/api';
 import { api } from '@/company-api/api';
+import { getVideos } from '@/company-api/videos';
 import { caminhoDoProduto, marcaOficial, SITE_URL } from '@/lib/seo';
 
 // Sem isto o Next geraria o arquivo no build, quando não há CMS para consultar.
@@ -17,12 +18,14 @@ const paginas = [
 	'/',
 	'/sobre',
 	'/eventos',
+	'/videos',
 	'/fale-conosco',
 	'/documentos/termo-de-uso',
 	'/documentos/politica-privacidade',
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+	const { videos, error: erroNosVideos } = await getVideos();
 	const { data, error } = await api<WithPagination<TCategoria>>({
 		url: '/catalogo-produtos-por-marcas',
 		strapiQueryParams: [
@@ -35,8 +38,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		fetchOptions: { cache: 'no-store' },
 	});
 
-	// Um sitemap sem os produtos diria ao Google que eles saíram do site. Com erro, ele tenta depois.
+	// Um sitemap sem os produtos ou os vídeos diria ao Google que eles saíram do site. Com erro, ele tenta depois.
 	if (error) throw new Error(error.message);
+	if (erroNosVideos) throw new Error(erroNosVideos.message);
 
 	// Marca sem produto publicado fica de fora: a página dela só mostra o aviso de vazio.
 	const marcas = new Set<string>();
@@ -59,5 +63,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 		...paginas.map((caminho) => ({ url: SITE_URL + caminho })),
 		...[...marcas].map((marca) => ({ url: `${SITE_URL}/produtos/${marca}` })),
 		...produtos,
+		...videos.map(({ caminho, atualizadoEm }) => ({
+			url: SITE_URL + caminho,
+			lastModified: atualizadoEm,
+		})),
 	];
 }

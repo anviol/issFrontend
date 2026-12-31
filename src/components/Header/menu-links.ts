@@ -38,6 +38,11 @@ export const extraLinks: NavLinks[] = [
 		id: '3',
 	},
 	{
+		title: 'Vídeos',
+		href: '/videos',
+		id: '5',
+	},
+	{
 		title: 'Fale Conosco',
 		href: '/fale-conosco',
 		id: '4',

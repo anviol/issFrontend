@@ -30,7 +30,9 @@ export async function desenharPrevia({ titulo, apoio, foto }: Props) {
 	// Nome de modelo não tem espaço, então a letra diminui para ele caber em uma linha.
 	const largura = imagem ? 560 : 1040;
 	const maiorPalavra = Math.max(...titulo.split(' ').map((p) => p.length));
-	const corpo = Math.min(76, Math.floor(largura / (maiorPalavra * 0.66)));
+	// Título de vídeo é uma frase, e no tamanho dos modelos não caberia na altura.
+	const maximo = titulo.length > 40 ? 52 : 76;
+	const corpo = Math.min(maximo, Math.floor(largura / (maiorPalavra * 0.66)));
 
 	return new ImageResponse(
 		<div
@@ -118,9 +120,11 @@ async function baixar({ url, mime }: Foto) {
 	if (!['image/png', 'image/jpeg'].includes(mime)) return undefined;
 
 	const host = process.env.API_INTERNAL_URL || process.env.NEXT_PUBLIC_API_URL;
-	const resposta = await fetch(host + url, { cache: 'no-store' }).catch(
-		() => null,
-	);
+	// A capa de vídeo já vem com o endereço completo, e o host só entra no caminho do CMS.
+	const resposta = await fetch(new URL(url, host), {
+		cache: 'no-store',
+		signal: AbortSignal.timeout(5000),
+	}).catch(() => null);
 	if (!resposta?.ok) return undefined;
 
 	const dados = Buffer.from(await resposta.arrayBuffer());

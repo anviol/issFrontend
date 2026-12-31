@@ -51,3 +51,17 @@ export const trilha = (...passos: [nome: string, caminho: string][]) => ({
 		item: SITE_URL + caminho,
 	})),
 });
+
+/**
+ * Título legível para os buscadores e o código do YouTube no fim, que identifica o vídeo. Se
+ * o título mudar no CMS, o endereço antigo continua abrindo e o canônico aponta para o novo.
+ */
+export function slugDoVideo(titulo: string, youtubeId: string) {
+	const texto = titulo
+		.normalize('NFD')
+		.replace(/[\u0300-\u036f]/g, '')
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-|-$/g, '');
+	return `${texto}-${youtubeId}`;
+}
